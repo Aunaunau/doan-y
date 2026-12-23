@@ -124,7 +124,7 @@ h1{font-size:clamp(46px,min(7.4vw,13vh),170px);line-height:1.1;text-shadow:0 3px
  body[data-s=home] #bg::after{background:none}}
 @media(min-aspect-ratio:15/8){
  body[data-s=home] #bg i{inset:0 auto;left:50%;width:178vh;transform:translateX(-50%);-webkit-mask:linear-gradient(90deg,#0000,#000 7%,#000 95%,#0000);mask:linear-gradient(90deg,#0000,#000 7%,#000 95%,#0000)}}
-@media(max-width:820px){.ln{display:none}}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 
@@ -206,11 +206,11 @@ const S={fw:()=>pop(0,.3,.55),fire:()=>{for(let i=0;i<16;i++)pop(.08+i*.075+Math
 
 /* pháo giấy */
 let ps=[],raf=0;const cv=$('fx'),cx=cv.getContext('2d');
-const tet=()=>!document.body.classList.contains('notet'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+const tet=()=>!document.body.classList.contains('notet');
 let sp=[],dr=[],fr=0,shots=[],lt=0;
 function burst(x,y){const C=[['#ffd257','#fff3c4'],['#ff5a4d','#ffd257'],['#ff9dbb','#ffffff'],['#7fe0ff','#ffffff']][Math.random()*4|0],n=64,R=cv.height*(.0075+Math.random()*.004);
  for(let i=0;i<n;i++){const a=i/n*6.283,v=R*(i%2?1:.62)*(.92+Math.random()*.16);sp.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:C[i%2]})}}
-function fest(o){if(calm.matches)return;cv.width=innerWidth;cv.height=innerHeight;const now=performance.now();
+function fest(o){cv.width=innerWidth;cv.height=innerHeight;const now=performance.now();
  for(let i=0;i<o.f;i++)shots.push({t:now+i*o.gap,x:(i%2?.72+Math.random()*.22:.06+Math.random()*.22)*cv.width,y:(.16+Math.random()*.24)*cv.height});
  for(let i=0;i<o.d;i++)dr.push({x:Math.random()*cv.width,y:-40-Math.random()*cv.height*o.s,v:cv.height*(.0042+Math.random()*.003),a:Math.random()*6,w:Math.random()*6,k:i%3?'li':'xu',z:Math.min(cv.height,cv.width*1.1)*(.021+Math.random()*.012)});
  if(!fr){lt=now;fr=requestAnimationFrame(show2)}}
@@ -227,7 +227,7 @@ function show2(t){const q=Math.min(3,(t-lt)/16.7);lt=t;cx.clearRect(0,0,cv.width
  if(sp.length||dr.length||shots.length)fr=requestAnimationFrame(show2);else{fr=0;cx.clearRect(0,0,cv.width,cv.height)}}
 /* hoa rơi */
 const pc=$('pt'),px=pc.getContext('2d');let pe=[],pl=0;
-function petal(t){requestAnimationFrame(petal);if(!tet()||calm.matches||t-pl<30)return;const q=Math.min(3,(t-pl)/33);pl=t;
+function petal(t){requestAnimationFrame(petal);if(!tet()||t-pl<30)return;const q=Math.min(3,(t-pl)/33);pl=t;
  if(pc.width!==innerWidth||pc.height!==innerHeight){pc.width=innerWidth;pc.height=innerHeight;pe=[]}
  const W=pc.width,H=pc.height;if(!pe.length)for(let i=0;i<Math.min(38,W/36);i++)pe.push({x:Math.random()*W,y:Math.random()*H,v:H*(.0012+Math.random()*.0014),a:Math.random()*6,w:Math.random()*6,z:H*(.008+Math.random()*.007),c:i%2?'#ffd21f':'#ff9dbb'});
  px.clearRect(0,0,W,H);for(const p of pe){p.y+=p.v*q;p.w+=.03*q;p.a+=.025*q;p.x+=(Math.sin(p.w)*.9+.35)*q;if(p.y>H+20){p.y=-20;p.x=Math.random()*W}if(p.x>W+20)p.x=-20;
@@ -242,6 +242,9 @@ function decor(){const W=innerWidth,H=innerHeight,a=W/H,D=document.documentEleme
  else{const S=$('end').hidden?$('home'):$('end'),h=box(S.querySelector('h1')),u=box(S.querySelector('.sub'));
   if(bt-u.bottom>110){top=u.bottom+10;w=k=>Math.min(W*.44,(bt-top-6)/k)}
   else{top=Math.min(H*.085,64);const c=document.createRange();c.selectNodeContents(S.querySelector('.sub'));const l=Math.min(h.left,box(c).left);w=k=>Math.min(W*.2,Math.max(l*1.08,60),(bt-top-4)/k)}}
+ if(!play){const S=$('end').hidden?$('home'):$('end'),c=document.createRange();c.selectNodeContents(S.querySelector('h1'));const h=box(c),B=S.querySelector('.brand'),lo=B?box(B).right+6:4;
+  let lw=Math.min(Math.max(W*.046,26),H*.08),x=Math.min(W*.18,h.left-lw-12);if(x<lo){x=W*.29;lw=Math.min(lw,Math.max(14,(h.top-4)/2.3))}
+  document.querySelectorAll('.ln').forEach((e,i)=>{e.style.width=lw+'px';e.style[i?'right':'left']=x+'px'})}
  document.querySelectorAll('.br').forEach(e=>{e.style.top=top+'px';e.style.width=Math.max(0,w(+e.dataset.r))+'px'})}
 addEventListener('resize',decor);document.fonts?.ready.then(decor);
 function boom(n){if(tet())return n>100?fest({f:16,gap:620,d:Math.min(46,innerWidth/28|0),s:1.6}):fest({f:4,gap:260,d:Math.min(16,innerWidth/50|0),s:.5});if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;cv.width=innerWidth;cv.height=innerHeight;
